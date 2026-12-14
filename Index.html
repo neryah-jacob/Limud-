@@ -1,0 +1,657 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>לימוד יומי</title>
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="לימוד יומי">
+<meta name="theme-color" content="#121519">
+<link rel="apple-touch-icon" href="data:image/png;base64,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">
+<link rel="icon" href="data:image/png;base64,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">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Assistant:wght@400;600;700&family=Frank+Ruhl+Libre:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#121519;--bg2:#1b1f25;--bg3:#272c34;--ink:#efe9dd;--mut:#968f83;--acc:#e6c47c;--accInk:#1d1a13;--done:#2f6e5a;--doneInk:#dcf3ea;--line:#2a2f37;--fs:21px}
+*{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 Assistant,system-ui,sans-serif;overflow:hidden;-webkit-text-size-adjust:100%;-webkit-user-select:none;user-select:none}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;padding:0;transition:transform .08s ease,background-color .12s ease,opacity .12s}
+button:active{transform:scale(.94)}
+button:focus-visible,a:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+.scr{position:fixed;inset:0;display:none;flex-direction:column;padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);background:var(--bg)}
+.scr.on{display:flex}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.top{display:flex;align-items:center;gap:4px;padding:6px 8px;min-height:58px}
+.top h1{flex:1;margin:0 4px;font-size:18px;font-weight:700;line-height:1.25;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.top .sub{display:block;font-size:13px;font-weight:400;color:var(--mut);overflow:hidden;text-overflow:ellipsis}
+.ib{width:46px;height:46px;flex:none;border-radius:14px;display:grid;place-items:center;font-size:14px;font-weight:700;letter-spacing:.02em}
+.ib:active{background:var(--bg3)}
+.ib svg{width:23px;height:23px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.ib.on{color:var(--acc)}
+.ib.on svg.fillon{fill:currentColor}
+.pill{min-width:46px;height:34px;padding:0 10px;border-radius:17px;border:1.5px solid var(--line);font-size:13px}
+.pill.on{background:var(--acc);border-color:var(--acc);color:var(--accInk)}
+.list{flex:1;overflow-y:auto;padding:6px 16px 40px;-webkit-overflow-scrolling:touch}
+.hero{padding:26px 20px 14px}
+.hero h1{margin:0;font:500 40px/1.05 "Frank Ruhl Libre",serif;letter-spacing:-.01em}
+.hero p{margin:8px 0 0;color:var(--mut);font-size:15px}
+.card{display:flex;align-items:center;gap:14px;width:100%;text-align:right;background:var(--bg2);border-radius:18px;padding:16px 18px;margin-bottom:10px;min-height:76px;box-shadow:0 1px 0 rgba(255,255,255,.03) inset}
+.card:active{background:var(--bg3)}
+.card .tx{flex:1}
+.card b{display:block;font:500 21px/1.25 "Frank Ruhl Libre",serif}
+.card small{display:block;color:var(--mut);font-size:14px;margin-top:3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.card small.cont{color:var(--acc)}
+.card .go{color:var(--mut);font-size:24px;line-height:1}
+.ring{flex:none;min-width:38px;height:28px;border-radius:14px;background:var(--done);color:var(--doneInk);font-size:13px;font-weight:700;display:grid;place-items:center;padding:0 8px}
+</style>
+<section id="home" class="scr on">
+  <div class="hero"><div style="display:flex;align-items:flex-start;gap:8px"><h1 style="flex:1">לימוד יומי</h1><button class="ib" id="syncBtn" aria-label="סנכרון"><svg viewBox="0 0 24 24"><path d="M7 18a5 5 0 0 1-.6-9.96A6 6 0 0 1 18 9a4.5 4.5 0 0 1-.5 9H7z"/></svg></button></div><p id="hdate"></p></div>
+  <div class="list" id="homeList"></div>
+</section>
+
+<section id="sub" class="scr">
+  <div class="top"><button class="ib" id="subBack" aria-label="חזרה"><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg></button><h1 id="subTitle" style="font:500 24px 'Frank Ruhl Libre',serif"></h1></div>
+  <div class="list" id="subList"></div>
+</section>
+
+<style>
+#reader .top{border-bottom:1px solid var(--line)}
+#view{flex:1;position:relative;overflow:hidden;touch-action:pan-y}
+#pg{position:absolute;top:18px;right:22px;column-fill:auto;transition:transform .28s ease;font-family:"Frank Ruhl Libre",serif;font-size:var(--fs);line-height:1.78;text-align:justify;-webkit-user-select:text;user-select:text}
+#view.scroll{overflow-y:auto;-webkit-overflow-scrolling:touch}
+#view.scroll #pg{position:static;padding:20px 20px 60px;max-width:760px;margin:0 auto;transition:none}
+#pg p{margin:0}
+.h1{font-size:1.1em;font-weight:700;margin:0 0 .2em;color:var(--acc);text-align:center;line-height:1.35}
+.lk{text-align:center;margin:0 0 .9em;font-family:Assistant,sans-serif;font-size:.7em}
+.lk a{color:var(--acc);text-decoration:none;border:1px solid var(--line);border-radius:20px;padding:.3em .9em;display:inline-block}
+.hd{font-size:.8em;font-weight:700;margin:1.1em 0 .5em;padding:0 0 .25em;border-bottom:1px solid var(--line);color:var(--acc);font-family:Assistant,sans-serif;break-after:avoid}
+.v{margin:0 0 .6em}
+.n{font-family:Assistant,sans-serif;font-size:.6em;font-weight:700;color:var(--acc);margin-left:.45em;vertical-align:.18em}
+.tg{margin:-.25em 0 .6em;color:#cbc2b0;font-size:.88em}
+.cm{margin:0 0 .55em;font-size:.8em;line-height:1.72;color:#d6cfc2;padding-right:.75em;border-right:2px solid var(--line)}
+.cm.mb{border-right-color:#5b5240}
+.tag{font-family:Assistant,sans-serif;font-size:.72em;font-weight:700;color:var(--mut);margin-left:.45em}
+.cm b,.cm strong{color:var(--ink)}
+.dim .he{color:var(--mut)}
+.v2{margin:0 0 .3em}
+.en{direction:ltr;text-align:left;font-family:Assistant,sans-serif;font-size:.72em;line-height:1.55;color:#b7c3cf;margin:.3em 0 .2em}
+.note{font-family:Assistant,sans-serif;font-size:.72em;color:var(--mut);margin:0 0 .8em;text-align:center}
+small{font-size:.85em}
+.endp{break-inside:avoid;margin:1.6em 0 0;padding:1.1em 0 .4em;border-top:1px solid var(--line);font-family:Assistant,sans-serif;font-size:17px;text-align:center}
+.endp button{display:block;width:100%;min-height:54px;border-radius:16px;font-weight:700;background:var(--acc);color:var(--accInk);font-size:17px}
+.endp .st{color:var(--mut);font-size:14px;margin:0 0 10px}
+.end{height:0;margin:0}
+.msg{position:absolute;inset:0;display:grid;place-items:center;text-align:center;padding:30px;color:var(--mut);font-size:16px}
+.msg button{margin-top:14px;background:var(--bg3);border-radius:12px;padding:12px 20px;color:var(--ink)}
+.msg a{color:var(--acc)}
+.spin{width:34px;height:34px;border:3px solid var(--line);border-top-color:var(--acc);border-radius:50%;animation:sp 1s linear infinite;margin:0 auto 12px}
+@keyframes sp{to{transform:rotate(360deg)}}
+.bot{display:flex;align-items:center;gap:6px;padding:6px 10px;min-height:58px;border-top:1px solid var(--line)}
+.bot .pn{flex:1;text-align:center;color:var(--mut);font-size:14px}
+.bot .bar{height:3px;background:var(--line);border-radius:2px;margin-top:6px;overflow:hidden}
+.bot .bar i{display:block;height:100%;background:var(--acc);width:0;transition:width .2s;margin-right:0}
+.bot button{min-width:96px;height:46px;border-radius:14px;font-weight:700;background:var(--bg2)}
+.bot button:active{background:var(--bg3)}
+.bot button:disabled{opacity:.3}
+#view.scroll ~ .bot button{display:none}
+.toast{position:fixed;left:50%;bottom:calc(84px + env(safe-area-inset-bottom));transform:translateX(-50%);background:var(--bg3);color:var(--ink);padding:11px 20px;border-radius:24px;font-size:15px;opacity:0;transition:opacity .2s;pointer-events:none;z-index:9;white-space:nowrap;box-shadow:0 6px 20px rgba(0,0,0,.4)}
+.toast.on{opacity:1}
+</style>
+<section id="reader" class="scr">
+  <div class="top">
+    <button class="ib" id="rHome" aria-label="חזרה"><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg></button>
+    <h1><span id="rTitle"></span><span class="sub" id="rSub"></span></h1>
+    <button class="ib" id="rEn" aria-label="English">EN</button>
+    <button class="ib" id="rBm" aria-label="סימנייה"><svg viewBox="0 0 24 24" class="fillon"><path d="M6 3h12v18l-6-4.5L6 21z"/></svg></button>
+    <button class="ib" id="rMenu" aria-label="תפריט"><svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+  </div>
+  <div id="view"><div id="pg"></div></div>
+  <div class="bot">
+    <button id="bPrev">→ הקודם</button>
+    <div class="pn"><span id="pn"></span><div class="bar"><i id="pbar"></i></div></div>
+    <button id="bNext">הבא ←</button>
+  </div>
+</section>
+
+<style>
+#menu{z-index:5}
+.mhead{padding:4px 16px 12px;border-bottom:1px solid var(--line)}
+.srow[hidden]{display:none}
+.srow{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:10px}
+.srow .lb{font-size:13px;color:var(--mut);width:64px}
+.seg{display:flex;background:var(--bg2);border-radius:14px;padding:3px}
+.seg button{min-width:58px;height:40px;border-radius:11px;padding:0 12px;font-size:15px;font-weight:600;color:var(--mut)}
+.seg button.on{background:var(--bg3);color:var(--ink);box-shadow:0 1px 3px rgba(0,0,0,.4)}
+.acts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:12px}
+.acts button{min-height:50px;border-radius:14px;background:var(--bg2);font-size:14px;font-weight:600;padding:4px 6px;line-height:1.2}
+.acts button.on{background:var(--acc);color:var(--accInk)}
+.acts button.dn{background:var(--done);color:var(--doneInk)}
+.crumbs{display:flex;gap:6px;align-items:center;padding:10px 16px 0;font-size:15px;min-height:44px}
+.crumbs button{color:var(--acc);padding:8px 2px;font-weight:600}
+.crumbs span{color:var(--mut)}
+.selnote{margin:10px 16px 0;padding:10px 14px;border-radius:12px;background:#2b2618;color:var(--acc);font-size:14px;display:none}
+.selnote.on{display:block}
+.grp{font-size:14px;color:var(--mut);margin:18px 2px 8px;font-weight:700}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(62px,1fr));gap:8px}
+.cell{min-height:52px;border-radius:14px;background:var(--bg2);font-family:"Frank Ruhl Libre",serif;font-size:18px;padding:4px}
+.cell.wide{grid-column:span 2}
+.cell.d{background:var(--done);color:var(--doneInk)}
+.cell.cur{box-shadow:0 0 0 2px var(--acc) inset}
+.row{display:flex;align-items:center;gap:10px;width:100%;text-align:right;padding:14px 14px;margin-bottom:6px;border-radius:14px;background:var(--bg2);font-size:19px;font-family:"Frank Ruhl Libre",serif;min-height:56px}
+.row .tx{flex:1}
+.row .ring{font-family:Assistant,sans-serif}
+.row.cur{box-shadow:0 0 0 2px var(--acc) inset}
+.row .go{color:var(--mut)}
+</style>
+<section id="menu" class="scr">
+  <div class="top"><button class="ib" id="mClose" aria-label="סגור"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button><h1 id="mTitle" style="font:500 22px 'Frank Ruhl Libre',serif"></h1></div>
+  <div class="mhead">
+    <div class="srow"><span class="lb">גופן</span><div class="seg"><button id="fsDn" aria-label="הקטן">א−</button><button id="fsUp" aria-label="הגדל">א+</button></div><div class="seg"><button id="taam">טעמים</button></div></div>
+    <div class="srow"><span class="lb">קריאה</span><div class="seg" id="modeSeg"><button data-m="page">דפים</button><button data-m="scroll">גלילה</button></div></div>
+    <div class="srow" id="yearRow" hidden><span class="lb">שנה</span><div class="seg" id="yearSeg"><button data-y="1st Year">שנה א׳</button><button data-y="2nd Year">שנה ב׳</button></div></div>
+    <div class="acts"><button id="aDone">סמן כסיום</button><button id="aBm">לסימנייה</button><button id="aSel">בחירה מרובה</button></div>
+  </div>
+  <div class="selnote" id="selnote">מצב בחירה: הקש על יחידה כדי לסמן או לבטל סיום</div>
+  <div class="crumbs" id="crumbs"></div>
+  <div class="list" id="mList"></div>
+</section>
+<style>
+#acct .list{padding-top:10px}
+.fld{display:block;margin:0 0 14px}
+.fld span{display:block;font-size:14px;color:var(--mut);margin:0 0 6px}
+.fld input{width:100%;height:50px;border-radius:14px;border:1.5px solid var(--line);background:var(--bg2);color:var(--ink);font:16px Assistant,sans-serif;padding:0 14px;direction:ltr;text-align:left;-webkit-user-select:text;user-select:text}
+.fld input:focus{outline:none;border-color:var(--acc)}
+.btn{display:block;width:100%;min-height:52px;border-radius:16px;font-weight:700;font-size:17px;margin:0 0 10px;background:var(--bg2)}
+.btn.pri{background:var(--acc);color:var(--accInk)}
+.info{background:var(--bg2);border-radius:16px;padding:16px;margin:0 0 16px;font-size:15px;line-height:1.6}
+.info b{color:var(--acc)}
+.err{color:#f0a39a;font-size:14px;min-height:20px;margin:0 0 10px}
+details.adv{margin:6px 0 16px;color:var(--mut);font-size:14px}
+details.adv summary{padding:10px 0;cursor:pointer}
+</style>
+<section id="acct" class="scr">
+  <div class="top"><button class="ib" id="acBack" aria-label="חזרה"><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg></button><h1 style="font:500 24px 'Frank Ruhl Libre',serif">סנכרון בין מכשירים</h1></div>
+  <div class="list" id="acBody"></div>
+</section>
+<div class="toast" id="toast"></div>
+
+<script>
+{
+document.addEventListener('touchstart',()=>{},{passive:true});
+const API='https://www.sefaria.org/api/';
+const $=s=>document.querySelector(s);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const LS={get(k,d){try{const v=localStorage.getItem('tl:'+k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem('tl:'+k,JSON.stringify(v))}catch(e){}}};
+const S=Object.assign({fs:21,taam:true,mode:'page',enBy:{},bicYear:'1st Year'},LS.get('set',{}));
+if(typeof S.en==='boolean')delete S.en;
+const saveS=()=>LS.set('set',S);
+const enOn=()=>!!S.enBy[R.id];
+
+function hp(n){const o=['','א','ב','ג','ד','ה','ו','ז','ח','ט'],t=['','י','כ','ל','מ','נ','ס','ע','פ','צ'],h=['','ק','ר','ש','ת','תק','תר','תש','תת','תתק'];let s=h[Math.floor(n/100)]||'';n%=100;if(n===15)s+='טו';else if(n===16)s+='טז';else s+=t[Math.floor(n/10)]+o[n%10];return s}
+function heb(n){const s=hp(n);return s.length>1?s.slice(0,-1)+'״'+s.slice(-1):s+'׳'}
+const norm=s=>String(s||'').replace(/[֑-ׇ]/g,'').replace(/[^א-ת]/g,'');
+
+const TORAH=[['Genesis','בראשית',50],['Exodus','שמות',40],['Leviticus','ויקרא',27],['Numbers','במדבר',36],['Deuteronomy','דברים',34]];
+const NEV=[['Joshua','יהושע',24],['Judges','שופטים',21],['I Samuel','שמואל א',31],['II Samuel','שמואל ב',24],['I Kings','מלכים א',22],['II Kings','מלכים ב',25],['Isaiah','ישעיהו',66],['Jeremiah','ירמיהו',52],['Ezekiel','יחזקאל',48],['Hosea','הושע',14],['Joel','יואל',4],['Amos','עמוס',9],['Obadiah','עובדיה',1],['Jonah','יונה',4],['Micah','מיכה',7],['Nahum','נחום',3],['Habakkuk','חבקוק',3],['Zephaniah','צפניה',3],['Haggai','חגי',2],['Zechariah','זכריה',14],['Malachi','מלאכי',3]];
+const KET=[['Psalms','תהלים',150],['Proverbs','משלי',31],['Job','איוב',42],['Song of Songs','שיר השירים',8],['Ruth','רות',4],['Lamentations','איכה',5],['Ecclesiastes','קהלת',12],['Esther','אסתר',10],['Daniel','דניאל',12],['Ezra','עזרא',10],['Nehemiah','נחמיה',13],['I Chronicles','דברי הימים א',29],['II Chronicles','דברי הימים ב',36]];
+const ALI=['ראשון','שני','שלישי','רביעי','חמישי','שישי','שביעי'];
+const SEDER={'Seder Zeraim':'סדר זרעים','Seder Moed':'סדר מועד','Seder Nashim':'סדר נשים','Seder Nezikin':'סדר נזיקין','Seder Kodashim':'סדר קדשים','Seder Tahorot':'סדר טהרות'};
+const chBooks=(arr,pre)=>arr.map(([e,h,n])=>({id:e,he:h,units:Array.from({length:n},(_,i)=>({ref:`${e} ${i+1}`,label:heb(i+1),book:e,full:`${pre||''}${h} ${hp(i+1)}`}))}));
+
+/* ---------- fetching ---------- */
+const cache=new Map();
+async function api(path){
+  if(cache.has(path))return cache.get(path);
+  const p=(async()=>{let last;for(let t=0;t<2;t++){try{const r=await fetch(API+path);if(r.status===404||r.status===400)return null;if(!r.ok)throw new Error('HTTP '+r.status);const j=await r.json();return j&&j.error?null:j}catch(e){last=e;await new Promise(r=>setTimeout(r,700))}}throw last})();
+  cache.set(path,p);p.catch(()=>cache.delete(path));return p;
+}
+async function txt(ref,lang){
+  const enc=encodeURIComponent(ref);
+  if(lang==='he'){const j=await api(`v3/texts/${enc}?version=hebrew`);return j&&j.versions&&j.versions[0]?j.versions[0].text:null}
+  let j=await api(`v3/texts/${enc}?version=translation`);
+  if(!(j&&j.versions&&j.versions[0]))j=await api(`v3/texts/${enc}?version=english`);
+  return j&&j.versions&&j.versions[0]?j.versions[0].text:null;
+}
+async function get(ref,req){
+  const he=await txt(ref,'he').catch(e=>{if(req)throw e;return null});
+  if(req&&he==null)throw new Error('notfound');
+  let en=null;if(enOn())en=await txt(ref,'en').catch(()=>null);
+  return{he,en};
+}
+async function stored(key,fn){const c=LS.get(key);if(c&&Date.now()-c.t<2592e6)return c.d;const d=await fn();if(d)LS.set(key,{t:Date.now(),d});return d}
+const shape=path=>stored('shape:'+path,()=>api('shape/'+path.split('/').map(encodeURIComponent).join('/')));
+const flat=x=>x==null?[]:Array.isArray(x)?x.flatMap(flat):[x];
+const at=(a,i)=>Array.isArray(a)?a[i]:undefined;
+const arr=x=>Array.isArray(x)?x:x==null?[]:[x];
+
+const OK=new Set(['B','STRONG','I','EM','BIG','SMALL','BR','U']);
+function walk(n){for(const c of [...n.childNodes]){if(c.nodeType===3)continue;if(c.nodeType!==1){c.remove();continue}
+  const tg=c.tagName;if(tg==='SCRIPT'||tg==='STYLE'||tg==='SUP'||(tg==='I'&&c.classList.contains('footnote'))){c.remove();continue}
+  walk(c);if(OK.has(tg)){for(const a of [...c.attributes])c.removeAttribute(a.name)}else{c.replaceWith(...c.childNodes)}}}
+function clean(h){if(h==null)return'';h=String(h);if(!/[<&]/.test(h))h=esc(h);else{const t=document.createElement('template');t.innerHTML=h;walk(t.content);h=t.innerHTML}
+  h=h.replace(/\{[פס]\}/g,'').replace(/\s*\|\s*/g,' ');
+  if(!S.taam)h=h.replace(/[֑-ֽ֯׀]/g,'');
+  return h.trim()}
+
+function parseRef(r){const m=r.match(/^(.+?) (\d+)(?::(\d+))?(?:-(\d+)(?::(\d+))?)?$/);if(!m)return null;
+  const b=m[1],c1=+m[2],v1=m[3]?+m[3]:1;let c2=c1,v2=Infinity;
+  if(m[4]&&m[5]){c2=+m[4];v2=+m[5]}else if(m[4]){if(m[3])v2=+m[4];else c2=+m[4]}else if(m[3])v2=v1;
+  return{b,c1,v1,c2,v2}}
+
+/* ---------- builders ---------- */
+async function bShnayim(u){
+  const p=parseRef(u.ref),B=[{k:'h1',he:u.full||u.label}],second=[];
+  for(let c=p.c1;c<=p.c2;c++){
+    const [base,onk,ra]=await Promise.all([get(`${p.b} ${c}`,1),get(`Onkelos ${p.b} ${c}`),get(`Rashi on ${p.b} ${c}`)]);
+    const vs=arr(base.he),a=c===p.c1?p.v1:1,z=Math.min(c===p.c2?p.v2:vs.length,vs.length);
+    for(let v=a;v<=z;v++){
+      const n=`${hp(c)}:${hp(v)}`;
+      B.push({k:'v',n,he:vs[v-1],en:at(base.en,v-1)});
+      B.push({k:'tg',tag:'תרגום',he:at(onk.he,v-1),en:at(onk.en,v-1)});
+      flat(at(ra.he,v-1)).forEach((h,j)=>B.push({k:'cm',tag:'רש״י',he:h,en:at(at(ra.en,v-1),j)}));
+      second.push({k:'v2',n,he:vs[v-1]});
+    }
+  }
+  B.push({k:'hd',he:'קריאה שנייה – כל הפסוקים'},...second);
+  return B;
+}
+async function bMishnah(u){
+  const m=u.ref.match(/^(.+) (\d+):(\d+)$/),t=m[1],c=+m[2],n=+m[3];
+  const [base,bart,keh]=await Promise.all([get(`${t} ${c}`,1),get(`Bartenura on ${t} ${c}`),get(`Kehati on ${t} ${c}:${n}`)]);
+  const B=[{k:'h1',he:u.full},{k:'v',he:at(base.he,n-1),en:at(base.en,n-1)}];
+  const bh=flat(at(bart.he,n-1)),be=at(bart.en,n-1);
+  if(bh.length){B.push({k:'hd',he:'ברטנורה'});bh.forEach((h,j)=>B.push({k:'cm',he:h,en:at(be,j)}))}
+  const kh=flat(keh.he);
+  if(kh.length){B.push({k:'hd',he:'קהתי'});kh.forEach((h,j)=>B.push({k:'cm',he:h,en:flat(keh.en)[j]}))}
+  return B;
+}
+async function bSA(u){
+  const s=+u.ref.match(/(\d+)$/)[1];
+  const [sa,mb,lk]=await Promise.all([get(u.ref,1),get(`Mishnah Berurah ${s}`),api(`links/${encodeURIComponent('Mishnah Berurah '+s)}?with_text=0`).catch(()=>null)]);
+  const map={};
+  for(const l of arr(lk)){const a=String(l.anchorRef||'').match(/^Mishnah Berurah \d+:(\d+)/),r=String(l.ref||'').match(/^Shulchan Arukh, Orach Chayim \d+:(\d+)/);if(a&&r&&!map[+a[1]])map[+a[1]]=+r[1]}
+  const seifs=arr(sa.he),mbs=arr(mb.he),by={};let last=1;
+  mbs.forEach((h,i)=>{const k=i+1;if(map[k])last=map[k];const sf=Math.min(last,Math.max(seifs.length,1));(by[sf]=by[sf]||[]).push(i)});
+  const B=[{k:'h1',he:u.full}];
+  seifs.forEach((h,i)=>{B.push({k:'v',n:'סעיף '+hp(i+1),he:h,en:at(sa.en,i)});
+    (by[i+1]||[]).forEach(k=>flat(mbs[k]).forEach((x,j)=>B.push({k:'cm',cls:'mb',tag:j?'':'מ״ב',n:j?'':`(${hp(k+1)})`,he:x,en:j?null:flat(at(mb.en,k))[0]})))});
+  return B;
+}
+async function bRambam(u){
+  if(u.kind==='flat')return bFlat(u);
+  const [mt,km]=await Promise.all([get(u.ref,1),get(`Kessef Mishneh on ${u.ref}`)]);
+  const B=[{k:'h1',he:u.full}];
+  arr(mt.he).forEach((h,i)=>{B.push({k:'v',n:hp(i+1),he:h,en:at(mt.en,i)});flat(at(km.he,i)).forEach((x,j)=>B.push({k:'cm',tag:'כסף משנה',he:x,en:at(at(km.en,i),j)}))});
+  return B;
+}
+async function bFlat(u){
+  const r=await get(u.ref,1),he=flat(r.he),en=flat(r.en);
+  return[{k:'h1',he:u.full},...he.map((h,i)=>({k:'v',n:he.length>1?hp(i+1):'',he:h,en:en[i]}))];
+}
+async function bGemara(u){
+  const [g,ra,to]=await Promise.all([get(u.ref,1),get(`Rashi on ${u.ref}`),get(`Tosafot on ${u.ref}`)]);
+  const B=[{k:'h1',he:u.full},{k:'link',he:'פורטל הדף היומי',href:'https://www.daf-yomi.com/'}];
+  arr(g.he).forEach((h,i)=>B.push({k:'v',he:h,en:at(g.en,i)}));
+  const rs=[];arr(ra.he).forEach((s,i)=>flat(s).forEach((x,j)=>rs.push({k:'cm',he:x,en:at(at(ra.en,i),j)})));
+  if(rs.length)B.push({k:'hd',he:'רש״י'},...rs);
+  const ts=[];arr(to.he).forEach((s,i)=>flat(s).forEach((x,j)=>ts.push({k:'cm',he:x,en:at(at(to.en,i),j)})));
+  if(ts.length)B.push({k:'hd',he:'תוספות'},...ts);
+  return B;
+}
+function bVerseComm(names,dim){return async u=>{
+  if(u.kind==='flat')return bFlat(u);
+  const parts=await Promise.all([get(u.ref,1),...names.map(([pre])=>get(`${pre} ${u.ref}`))]);
+  const base=parts[0],B=[{k:'h1',he:u.full}];
+  arr(base.he).forEach((h,i)=>{
+    const cs=[];names.forEach(([,tag],k)=>flat(at(parts[k+1].he,i)).forEach((x,j)=>cs.push({k:'cm',tag,he:x,en:at(at(parts[k+1].en,i),j)})));
+    B.push({k:'v',n:hp(i+1),he:h,en:at(base.en,i),dim:dim&&!cs.length},...cs);
+  });
+  return B;
+}}
+
+/* ---------- this week ---------- */
+let weekP=null;
+function week(){if(!weekP)weekP=api('calendars?diaspora=0').then(c=>{const it=c&&c.calendar_items&&c.calendar_items.find(x=>x.title&&x.title.en==='Parashat Hashavua');
+  return it?{en:it.displayValue.en,he:it.displayValue.he,aliyot:(it.extraDetails&&it.extraDetails.aliyot||[]).slice(0,7)}:null}).catch(()=>{weekP=null;return null});return weekP}
+
+/* ---------- book lists ---------- */
+async function parshiot(){
+  return stored('parshiot2',async()=>{const out=[];
+    for(const [e,h] of TORAH){const j=await api('v2/index/'+encodeURIComponent(e));const ns=j&&j.alts&&j.alts.Parasha&&j.alts.Parasha.nodes||[];
+      ns.forEach(n=>out.push({id:n.title,he:n.heTitle,group:'ספר '+h,units:arr(n.refs).slice(0,7).map((r,i)=>({ref:r,label:ALI[i],book:n.title,full:`פרשת ${n.heTitle} – ${ALI[i]}`}))}))}
+    return out.length?out:null});
+}
+async function shnayimBooks(){
+  const [w,ps]=await Promise.all([week(),parshiot().catch(()=>null)]);
+  const list=ps||chBooks(TORAH).map(b=>({...b,group:'כל התורה'}));
+  if(!w)return list;
+  return[{id:'week',he:'פרשת השבוע: '+w.he,units:w.aliyot.map((r,i)=>({ref:r,label:ALI[i],book:'week',full:`פרשת ${w.he} – ${ALI[i]}`}))},...list];
+}
+async function mishnahBooks(){
+  const d=await shape('Mishnah');
+  return d.map(t=>{const he=t.heTitle.replace(/^משנה /,'');const units=[];arr(t.chapters).forEach((cnt,ci)=>{for(let m=1;m<=cnt;m++)units.push({ref:`${t.title} ${ci+1}:${m}`,label:hp(m),group:'פרק '+hp(ci+1),book:t.title,full:`משנה ${he} ${hp(ci+1)}:${hp(m)}`})});return{id:t.title,he,group:SEDER[t.section]||t.section,units}});
+}
+const MINOR=/Sofrim|Soferim|Kallah|Derekh|Semachot|Avot D|Gerim|Kutim|Avadim|Sefer Torah|Tefillin|Tzitzit|Mezuzah|Pereq|Perek HaShalom/i;
+async function bavliBooks(){
+  let d=await shape('Talmud/Bavli').catch(()=>null);if(!Array.isArray(d))d=await shape('Bavli');
+  let keep=d.filter(t=>SEDER[t.section]&&!MINOR.test(t.title));if(keep.length<30)keep=d.filter(t=>!MINOR.test(t.title)&&!/minor/i.test(t.section||''));
+  return keep.map(t=>{const units=[];arr(t.chapters).forEach((cnt,i)=>{if(cnt>0){const df=Math.floor(i/2)+1,a=i%2?'b':'a',l=hp(df)+(a==='a'?'.':':');units.push({ref:`${t.title} ${df}${a}`,label:l,book:t.title,full:`${t.heTitle} ${l}`})}});return{id:t.title,he:t.heTitle,group:SEDER[t.section]||t.section,units}});
+}
+async function rambamBooks(){
+  const d=await shape('Halakhah/Mishneh Torah');
+  let all=d.filter(t=>/^Mishneh Torah, /.test(t.title||''));const s=all.findIndex(t=>t.title==='Mishneh Torah, Foundations of the Torah');if(s>0)all=all.slice(s);
+  return all.map(t=>{const he=(t.heTitle||'').replace(/^משנה תורה,\s*/,'');
+    const units=Array.isArray(t.chapters)?t.chapters.map((_,i)=>({ref:`${t.title} ${i+1}`,label:heb(i+1),book:t.title,full:`רמב״ם ${he} ${hp(i+1)}`})):[{ref:t.title,label:he,book:t.title,full:'רמב״ם '+he,kind:'flat',wide:1}];
+    return{id:t.title,he,units}});
+}
+async function bicBooks(){
+  const d=await shape('Ben Ish Hai');const top=Array.isArray(d)?d[0]:d;const es=Array.isArray(top.chapters)?top.chapters:[];
+  const yrs={};es.filter(e=>/Halachot/.test(e.title||'')).forEach(e=>{const ep=e.title.split(', '),hq=(e.heTitle||'').split(', ');const y=(ep[1]||'').replace(/^Halachot /,'');
+    const lab=hq.slice(2).join(' ')||hq.at(-1);
+    (yrs[y]=yrs[y]||{id:y,he:y==='1st Year'?'הלכות – שנה ראשונה':y==='2nd Year'?'הלכות – שנה שנייה':(hq[1]||y),units:[]}).units.push({ref:e.title,label:lab,book:y,full:'בן איש חי, '+hq.slice(1).join(', '),wide:1,intro:/Introduction/.test(e.title)})});
+  return Object.values(yrs);
+}
+async function chovotBooks(){
+  const d=await shape('Duties of the Heart');const top=Array.isArray(d)?d[0]:d;
+  const es=top.isComplex&&Array.isArray(top.chapters)?top.chapters:[top];const units=[];
+  es.forEach(e=>{const sh=(e.heTitle||e.title).split(', ').slice(1).join(', ')||e.heTitle;
+    if(Array.isArray(e.chapters))e.chapters.forEach((_,i)=>units.push({ref:`${e.title} ${i+1}`,label:heb(i+1),group:sh,book:'chovot',full:`${sh} ${hp(i+1)}`}));
+    else units.push({ref:e.title,label:sh,group:sh,book:'chovot',full:sh,wide:1})});
+  return[{id:'chovot',he:'חובת הלבבות',units}];
+}
+
+/* ---------- tracks ---------- */
+const TR={
+  shnayim:{he:'שנים מקרא ואחד תרגום',books:shnayimBooks,build:bShnayim,weekly:1},
+  mishnah:{he:'משנה',books:mishnahBooks,build:bMishnah},
+  sa:{he:'משנה ברורה',parent:'halacha',books:async()=>[{id:'oc',he:'שולחן ערוך אורח חיים',units:Array.from({length:697},(_,i)=>({ref:`Shulchan Arukh, Orach Chayim ${i+1}`,label:hp(i+1),book:'oc',full:`אורח חיים סימן ${hp(i+1)}`}))}],build:bSA},
+  rambam:{he:'משנה תורה',parent:'halacha',books:rambamBooks,build:bRambam},
+  bic:{he:'בן איש חי',parent:'halacha',books:bicBooks,build:bFlat,weekly:1},
+  bekiut:{he:'בקיאות',books:bavliBooks,start:'Sanhedrin',build:bGemara},
+  nev:{he:'נביאים',parent:'nach',books:async()=>chBooks(NEV),build:bVerseComm([['Rashi on','רש״י']])},
+  ket:{he:'כתובים',parent:'nach',books:async()=>chBooks(KET),build:bVerseComm([['Rashi on','רש״י']])},
+  abar:{he:'אברבנאל על ישעיהו',parent:'nach',books:async()=>[{id:'abar',he:'אברבנאל על ישעיהו',units:[{ref:'Abarbanel on Isaiah, Introduction',label:'הקדמה',kind:'flat',book:'abar',full:'אברבנאל על ישעיהו – הקדמה',wide:1},...Array.from({length:66},(_,i)=>({ref:`Isaiah ${i+1}`,label:heb(i+1),book:'abar',full:`אברבנאל על ישעיהו ${hp(i+1)}`}))]}],build:bVerseComm([['Abarbanel on','אברבנאל']],1)},
+  iyun:{he:'עיון',books:bavliBooks,start:'Yoma',build:bGemara},
+  ramban:{he:'רמב״ן על התורה',books:async()=>chBooks(TORAH,'רמב״ן '),build:bVerseComm([['Ramban on','רמב״ן']],1)},
+  chovot:{he:'חובת הלבבות',books:chovotBooks,build:bFlat}
+};
+const GROUPS={halacha:{he:'הלכה',kids:['sa','rambam','bic']},nach:{he:'נ״ך',kids:['nev','ket','abar']}};
+const HOME=['shnayim','mishnah','halacha','bekiut','nach','iyun','ramban','chovot'];
+
+const bookCache={};
+function books(id){if(!bookCache[id])bookCache[id]=TR[id].books().catch(e=>{delete bookCache[id];throw e});return bookCache[id]}
+const doneRaw=id=>LS.get('done:'+id,{});
+const doneOf=id=>{const r=doneRaw(id),o={};for(const k in r)if(r[k]>0)o[k]=1;return o};
+function setDone(id,ref,v){const d=doneRaw(id);d[ref]=v?Date.now():-Date.now();LS.set('done:'+id,d);SY.dirty()}
+const posOf=id=>LS.get('pos:'+id,null)||LS.get('bm:'+id,null);
+const bmOf=id=>LS.get('bm:'+id,null);
+
+/* ---------- home ---------- */
+function cardFor(id){
+  if(GROUPS[id]){const g=GROUPS[id];const n=g.kids.reduce((a,k)=>a+Object.keys(doneOf(k)).length,0);
+    return`<button class="card" data-g="${id}"><span class="tx"><b>${esc(g.he)}</b><small>${g.kids.map(k=>esc(TR[k].he)).join(' · ')}</small></span>${n?`<span class="ring">${n} ✓</span>`:''}<span class="go">‹</span></button>`}
+  const t=TR[id],p=posOf(id),n=Object.keys(doneOf(id)).length;
+  return`<button class="card" data-t="${id}"><span class="tx"><b>${esc(t.he)}</b><small class="${p?'cont':''}">${p?'להמשיך: '+esc(p.full||p.label):'להתחיל'}</small></span>${n?`<span class="ring">${n} ✓</span>`:''}<span class="go">‹</span></button>`;
+}
+function showHome(){$('#homeList').innerHTML=HOME.map(cardFor).join('');show('home')}
+let curGroup=null;
+function showSub(g){$('#subTitle').textContent=GROUPS[g].he;$('#subList').innerHTML=GROUPS[g].kids.map(cardFor).join('');curGroup=g;show('sub')}
+function show(id){document.querySelectorAll('.scr').forEach(s=>s.classList.toggle('on',s.id===id))}
+document.addEventListener('click',e=>{const c=e.target.closest('.card');if(!c)return;if(c.dataset.g)showSub(c.dataset.g);else openTrack(c.dataset.t)});
+$('#subBack').onclick=showHome;
+
+/* ---------- reader ---------- */
+const R={id:null,u:null,blocks:[],page:0,pages:1,W:0,G:0,busy:0};
+const view=$('#view'),pg=$('#pg');
+async function weeklyUnit(id,bs){
+  const w=await week();if(!w)return null;
+  if(id==='shnayim'){const b=bs.find(x=>x.id==='week');return b?{u:b.units[0],wk:w.en}:null}
+  const b=bs.find(x=>x.id===S.bicYear)||bs[0];if(!b)return null;
+  const target=norm(w.he).slice(0,4);
+  const u=b.units.find(x=>!x.intro&&norm(x.label)===norm(w.he))||b.units.find(x=>!x.intro&&target&&norm(x.label).startsWith(target));
+  return u?{u,wk:w.en+'|'+S.bicYear}:null;
+}
+async function openTrack(id,forceWeek){
+  R.id=id;R.back=TR[id].parent||null;
+  $('#rTitle').textContent=TR[id].he;$('#rSub').textContent='';$('#rEn').classList.toggle('on',enOn());
+  show('reader');loading();
+  try{
+    const bs=await books(id);let p=posOf(id),u=null,pos=null;
+    if(TR[id].weekly){const wu=await weeklyUnit(id,bs);if(wu&&(forceWeek||!p||p.wk!==wu.wk)){u={...wu.u,wk:wu.wk};}}
+    if(!u&&p){u=findUnit(bs,p.ref)||p;pos=p}
+    if(!u){const b=(TR[id].start&&bs.find(x=>x.id===TR[id].start))||bs.find(x=>x.id!=='week'&&id==='shnayim')||bs[0];u=b.units[0]}
+    if(!u.wk&&p&&p.wk&&!forceWeek)u={...u,wk:p.wk};
+    await openUnit(u,pos);
+  }catch(e){fail(e,()=>openTrack(id))}
+}
+function findUnit(bs,ref){for(const b of bs)for(const x of b.units)if(x.ref===ref)return x;return null}
+function loading(){pg.innerHTML='';pg.style.transform='none';view.querySelectorAll('.msg').forEach(m=>m.remove());view.insertAdjacentHTML('beforeend','<div class="msg"><div><div class="spin"></div>טוען…</div></div>');$('#pn').textContent='';$('#pbar').style.width='0'}
+function fail(e,retry){view.querySelectorAll('.msg').forEach(m=>m.remove());
+  view.insertAdjacentHTML('beforeend',`<div class="msg"><div>${!navigator.onLine?'אין חיבור לאינטרנט.':'לא הצלחתי לטעון את הטקסט.'}<br><button id="retry">נסה שוב</button>${R.u?`<br><br><a href="https://www.sefaria.org/${encodeURIComponent(R.u.ref)}?lang=he" target="_blank" rel="noopener">פתח בספריא</a>`:''}</div></div>`);
+  $('#retry').onclick=retry;}
+async function openUnit(u,pos){
+  R.u=u;R.page=0;$('#rSub').textContent=u.full||u.label;updBm();loading();
+  const my=++R.busy;
+  try{
+    const blocks=await TR[R.id].build(u);if(my!==R.busy)return;
+    R.blocks=blocks;render();restore(pos);savePos();
+  }catch(e){if(my===R.busy)fail(e,()=>openUnit(u,pos))}
+}
+function restore(pos){
+  if(!pos||pos.seg==null){scrollTo0();return}
+  const el=pg.querySelector(`[data-i="${pos.seg}"]`);
+  if(S.mode==='scroll'){if(el)view.scrollTop=el.offsetTop-12;else view.scrollTop=0;updProg();return}
+  let p=el?pageOf(el):0;if(pos.page!=null&&pos.fs===S.fs&&pos.en===enOn()&&pos.mode===S.mode)p=pos.page;
+  go(Math.min(p,R.pages-1),true);
+}
+function scrollTo0(){if(S.mode==='scroll'){view.scrollTop=0;updProg()}else go(0,true)}
+function blockHTML(b,i){
+  const he=clean(b.he),en=enOn()&&b.en?clean(b.en):'';
+  if(!he&&!en&&b.k!=='link')return'';
+  const E=en?`<div class="en" lang="en">${en}</div>`:'';
+  const N=b.n?`<span class="n">${esc(b.n)}</span>`:'',T=b.tag?`<span class="tag">${esc(b.tag)}</span>`:'';
+  switch(b.k){
+    case'h1':return`<h2 class="h1" data-i="${i}">${esc(b.he)}</h2>`;
+    case'hd':return`<h3 class="hd" data-i="${i}">${esc(b.he)}</h3>`;
+    case'link':return`<p class="lk" data-i="${i}"><a href="${esc(b.href)}" target="_blank" rel="noopener">${esc(b.he)} ↗</a></p>`;
+    case'tg':return`<div class="tg" data-i="${i}"><p class="he">${T}${he}</p>${E}</div>`;
+    case'cm':return`<div class="cm${b.cls?' '+b.cls:''}" data-i="${i}"><p class="he">${N}${T}${he}</p>${E}</div>`;
+    case'v2':return`<div class="v2" data-i="${i}"><p class="he">${N}${he}</p></div>`;
+    default:return`<div class="v${b.dim?' dim':''}" data-i="${i}"><p class="he">${N}${he}</p>${E}</div>`;
+  }
+}
+function render(){
+  view.querySelectorAll('.msg').forEach(m=>m.remove());
+  const none=enOn()&&!R.blocks.some(b=>b.en)?'<p class="note">אין תרגום אנגלי זמין לטקסט זה.</p>':'';
+  const h=R.blocks.map(blockHTML),first=h.shift()||'';
+  pg.innerHTML=first+none+h.join('')+endHTML()+'<p class="end"></p>';
+  layout();
+}
+function endHTML(){const d=!!doneOf(R.id)[R.u.ref];return`<div class="endp">${d?'<p class="st">✓ כבר סומן כסיום</p>':''}<button id="eNext">סיימתי – ליחידה הבאה ←</button></div>`}
+function layout(){
+  view.classList.toggle('scroll',S.mode==='scroll');
+  if(S.mode==='scroll'){pg.style.cssText='';R.pages=1;updProg();return}
+  const r=view.getBoundingClientRect(),PAD=r.width>700?44:20;
+  R.W=Math.floor(r.width-2*PAD);R.G=2*PAD;
+  pg.style.cssText=`width:${R.W}px;height:${Math.floor(r.height-36)}px;column-width:${R.W}px;column-gap:${R.G}px;right:${PAD}px;top:18px`;
+  const end=pg.querySelector('.end');
+  R.pages=end?pageOf(end)+1:1;
+  go(Math.min(R.page,R.pages-1),true);
+}
+function pageOf(el){const pr=pg.getBoundingClientRect(),r=el.getClientRects()[0]||el.getBoundingClientRect();return Math.max(0,Math.floor((pr.right-r.right+4)/(R.W+R.G)))}
+function go(p,instant){
+  if(S.mode==='scroll')return;
+  p=Math.max(0,Math.min(p,R.pages-1));const moved=p!==R.page;R.page=p;
+  pg.style.transition=instant?'none':'';
+  pg.style.transform=`translateX(${p*(R.W+R.G)}px)`;
+  if(instant){void pg.offsetWidth;pg.style.transition=''}
+  updProg();updBm();if(moved&&!instant)savePosSoon();
+}
+function updProg(){
+  if(S.mode==='scroll'){const m=view.scrollHeight-view.clientHeight,f=m>0?view.scrollTop/m:1;$('#pn').textContent=`${Math.round(f*100)}%`;$('#pbar').style.width=(f*100)+'%';return}
+  $('#pn').textContent=`עמוד ${R.page+1} מתוך ${R.pages}`;$('#pbar').style.width=((R.page+1)/R.pages*100)+'%';
+  $('#bPrev').disabled=R.page===0;$('#bNext').disabled=R.page>=R.pages-1;
+}
+function topSeg(){
+  const els=pg.querySelectorAll('[data-i]');let best=0;
+  if(S.mode==='scroll'){const vt=view.getBoundingClientRect().top+8;for(const el of els){if(el.getBoundingClientRect().bottom>vt)return +el.dataset.i}return best}
+  for(const el of els){if(pageOf(el)<=R.page)best=+el.dataset.i;else break}return best;
+}
+const snap=()=>({...R.u,seg:topSeg(),page:R.page,fs:S.fs,en:enOn(),mode:S.mode,t:Date.now()});
+function savePos(){if(R.u&&R.blocks.length){LS.set('pos:'+R.id,snap());SY.dirty()}}
+let spt;function savePosSoon(){clearTimeout(spt);spt=setTimeout(savePos,300)}
+function updBm(){const bm=bmOf(R.id);$('#rBm').classList.toggle('on',!!(bm&&R.u&&bm.ref===R.u.ref&&(S.mode==='scroll'||bm.page===R.page)))}
+function saveBm(){if(!R.u)return;LS.set('bm:'+R.id,snap());SY.dirty();updBm();toast('הסימנייה נשמרה')}
+let tt;function toast(s){const t=$('#toast');t.textContent=s;t.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>t.classList.remove('on'),1600)}
+async function nextUnit(){
+  const bs=await books(R.id);const bi=bs.findIndex(b=>b.id===R.u.book);if(bi<0)return null;
+  const us=bs[bi].units;let i=us.findIndex(x=>x.ref===R.u.ref);
+  if(i>=0&&i<us.length-1)return us[i+1];
+  if(bs[bi].id==='week')return null;
+  const nb=bs[bi+1];return nb&&nb.id!=='week'?nb.units[0]:null;
+}
+async function goNextUnit(){
+  setDone(R.id,R.u.ref,1);
+  try{const n=await nextUnit();if(!n){toast(R.u.book==='week'?'סיימת את הפרשה!':'סיימת – אין יחידה נוספת');render();restore(snap());return}
+    await openUnit(R.u.wk?{...n,wk:R.u.wk}:n,null);}catch(e){toast('שגיאה בטעינה')}
+}
+pg.addEventListener('click',e=>{if(e.target.closest('#eNext'))goNextUnit()});
+$('#bPrev').onclick=()=>go(R.page-1);
+$('#bNext').onclick=()=>go(R.page+1);
+$('#rBm').onclick=saveBm;
+$('#rEn').onclick=async()=>{const s=topSeg();S.enBy[R.id]=!enOn();saveS();$('#rEn').classList.toggle('on',enOn());toast(enOn()?'English on':'English off');if(R.u)await openUnit(R.u,{seg:s})};
+$('#rHome').onclick=()=>{savePos();R.busy++;R.back?showSub(R.back):showHome()};
+document.addEventListener('visibilitychange',()=>{if(document.hidden&&$('#reader').classList.contains('on'))savePos()});
+let sx=0,sy=0;
+view.addEventListener('touchstart',e=>{const t=e.touches[0];sx=t.clientX;sy=t.clientY},{passive:true});
+view.addEventListener('touchend',e=>{if(S.mode==='scroll')return;const t=e.changedTouches[0],dx=t.clientX-sx,dy=t.clientY-sy;
+  if(Math.abs(dx)>40&&Math.abs(dx)>Math.abs(dy)*1.2)go(R.page+(dx>0?1:-1))},{passive:true});
+view.addEventListener('click',e=>{if(S.mode==='scroll'||e.target.closest('a,button'))return;if(String(getSelection()))return;const r=view.getBoundingClientRect(),x=e.clientX-r.left;if(x<r.width*.28)go(R.page+1);else if(x>r.width*.72)go(R.page-1)});
+view.addEventListener('scroll',()=>{if(S.mode==='scroll'){updProg();savePosSoon()}},{passive:true});
+document.addEventListener('keydown',e=>{if(!$('#reader').classList.contains('on')||$('#menu').classList.contains('on'))return;if(e.key==='ArrowLeft')go(R.page+1);else if(e.key==='ArrowRight')go(R.page-1)});
+function relayout(){if($('#reader').classList.contains('on')&&R.blocks.length){const s=topSeg();render();restore({seg:s})}}
+let rz;addEventListener('resize',()=>{clearTimeout(rz);rz=setTimeout(relayout,150)});
+if(document.fonts)document.fonts.ready.then(()=>{if(R.blocks.length)relayout()});
+
+/* ---------- menu ---------- */
+const M={sel:false};
+$('#rMenu').onclick=()=>openMenu();
+$('#mClose').onclick=closeMenu;
+function closeMenu(){$('#menu').classList.remove('on');if(M.sel){M.sel=false;setUI()}if(R.blocks.length){const s=topSeg();render();restore({seg:s})}}
+async function openMenu(){
+  $('#mTitle').textContent=TR[R.id].he;$('#menu').classList.add('on');M.sel=false;
+  setUI();$('#mList').innerHTML='<div class="msg" style="position:static"><div><div class="spin"></div></div></div>';$('#crumbs').innerHTML='';
+  try{const bs=await books(R.id);M.bs=bs;const cur=R.u&&bs.find(b=>b.id===R.u.book);
+    if(bs.length===1)menuUnits(bs[0],true);else if(cur)menuUnits(cur);else menuBooks();}
+  catch(e){$('#mList').innerHTML='<p class="msg" style="position:static">לא הצלחתי לטעון את התפריט. בדוק חיבור ונסה שוב.</p>'}
+}
+function menuBooks(){
+  M.b=null;$('#crumbs').innerHTML='<span>כל הספרים</span>';const d=doneOf(R.id);let g,h='';
+  for(const b of M.bs){if((b.group||'')!==g){g=b.group||'';if(g)h+=`<div class="grp">${esc(g)}</div>`}
+    const n=b.units.filter(u=>d[u.ref]).length,cur=R.u&&R.u.book===b.id;
+    h+=`<button class="row${cur?' cur':''}" data-b="${esc(b.id)}"><span class="tx">${esc(b.he)}</span>${n?`<span class="ring">${n}/${b.units.length}</span>`:''}<span class="go">‹</span></button>`}
+  $('#mList').innerHTML=h;$('#mList').scrollTop=0;
+  const c=$('#mList .row.cur');if(c)c.scrollIntoView({block:'center'});
+}
+function menuUnits(b,only){
+  $('#crumbs').innerHTML=only?'':`<button id="toBooks">→ כל הספרים</button><span>/ ${esc(b.he)}</span>`;
+  const d=doneOf(R.id),gs=[];
+  for(const u of b.units){const k=u.group||'';if(!gs.length||gs.at(-1).k!==k)gs.push({k,us:[]});gs.at(-1).us.push(u)}
+  $('#mList').innerHTML=gs.map(g=>(g.k?`<div class="grp">${esc(g.k)}</div>`:'')+'<div class="grid">'+g.us.map(u=>`<button class="cell${d[u.ref]?' d':''}${R.u&&R.u.ref===u.ref?' cur':''}${u.wide||u.label.length>4?' wide':''}" data-u="${esc(u.ref)}">${esc(u.label)}</button>`).join('')+'</div>').join('');
+  $('#mList').scrollTop=0;M.b=b;
+  const c=$('#mList .cell.cur');if(c)c.scrollIntoView({block:'center'});
+  const tb=$('#toBooks');if(tb)tb.onclick=menuBooks;
+}
+$('#mList').addEventListener('click',e=>{
+  const r=e.target.closest('[data-b]');if(r){menuUnits(M.bs.find(b=>b.id===r.dataset.b));return}
+  const c=e.target.closest('[data-u]');if(!c)return;
+  const u=M.b.units.find(x=>x.ref===c.dataset.u);
+  if(M.sel){const v=!doneOf(R.id)[u.ref];setDone(R.id,u.ref,v);c.classList.toggle('d',v);if(R.u&&u.ref===R.u.ref)setUI();return}
+  $('#menu').classList.remove('on');openUnit(R.u&&R.u.wk?{...u,wk:R.u.wk}:u,null);
+});
+function setUI(){
+  document.documentElement.style.setProperty('--fs',S.fs+'px');
+  $('#taam').classList.toggle('on',S.taam);
+  document.querySelectorAll('#modeSeg button').forEach(b=>b.classList.toggle('on',b.dataset.m===S.mode));
+  $('#yearRow').hidden=R.id!=='bic';
+  document.querySelectorAll('#yearSeg button').forEach(b=>b.classList.toggle('on',b.dataset.y===S.bicYear));
+  const d=R.u&&doneOf(R.id)[R.u.ref];const ad=$('#aDone');ad.textContent=d?'✓ סומן כסיום':'סמן כסיום';ad.classList.toggle('dn',!!d);
+  $('#aSel').classList.toggle('on',M.sel);$('#aSel').textContent=M.sel?'סיום בחירה':'בחירה מרובה';$('#selnote').classList.toggle('on',M.sel);
+  $('#aBm').disabled=!bmOf(R.id);
+}
+$('#fsUp').onclick=()=>{S.fs=Math.min(34,S.fs+2);saveS();setUI();toast('גודל גופן '+S.fs)};
+$('#fsDn').onclick=()=>{S.fs=Math.max(15,S.fs-2);saveS();setUI();toast('גודל גופן '+S.fs)};
+$('#taam').onclick=()=>{S.taam=!S.taam;saveS();setUI()};
+$('#modeSeg').onclick=e=>{const b=e.target.closest('[data-m]');if(!b||b.dataset.m===S.mode)return;const s=R.blocks.length?topSeg():0;S.mode=b.dataset.m;saveS();setUI();if(R.blocks.length){render();restore({seg:s})}};
+$('#yearSeg').onclick=async e=>{const b=e.target.closest('[data-y]');if(!b||b.dataset.y===S.bicYear)return;S.bicYear=b.dataset.y;saveS();setUI();$('#menu').classList.remove('on');openTrack('bic',true)};
+$('#aDone').onclick=()=>{if(!R.u)return;const v=!doneOf(R.id)[R.u.ref];setDone(R.id,R.u.ref,v);setUI();if(M.b)menuUnits(M.b,M.bs.length===1);toast(v?'סומן כסיום':'הסימון בוטל')};
+$('#aSel').onclick=()=>{M.sel=!M.sel;setUI()};
+$('#aBm').onclick=()=>{const bm=bmOf(R.id);if(!bm)return;$('#menu').classList.remove('on');openUnit(bm,bm)};
+
+/* ---------- sync (Supabase) ---------- */
+const SY={st:null,busy:false,last:LS.get('synclast',null),
+  cfg(){return LS.get('sync',null)},
+  dirty(){if(!this.cfg()||!this.cfg().refresh)return;clearTimeout(this.t);this.t=setTimeout(()=>this.run(),4000)},
+  async auth(path,body){const c=this.cfg();const r=await fetch(c.url+'/auth/v1/'+path,{method:'POST',headers:{'apikey':c.key,'Content-Type':'application/json'},body:JSON.stringify(body)});const j=await r.json().catch(()=>({}));if(!r.ok)throw new Error(j.msg||j.error_description||j.message||('HTTP '+r.status));return j},
+  keep(j){const c=this.cfg();if(!j.access_token)return false;Object.assign(c,{access:j.access_token,refresh:j.refresh_token,exp:Date.now()+(j.expires_in||3600)*1000,uid:j.user&&j.user.id||c.uid,email:j.user&&j.user.email||c.email});LS.set('sync',c);return true},
+  async token(){const c=this.cfg();if(c.exp-Date.now()>60000)return c.access;const j=await this.auth('token?grant_type=refresh_token',{refresh_token:c.refresh});this.keep(j);return this.cfg().access},
+  local(){const d={done:{},pos:{},bm:{}};for(const id in TR){d.done[id]=doneRaw(id);const p=LS.get('pos:'+id,null),b=LS.get('bm:'+id,null);if(p)d.pos[id]=p;if(b)d.bm[id]=b}return d},
+  merge(a,b){const o={done:{},pos:{},bm:{}};b=b||{};
+    for(const id in TR){const x=(a.done||{})[id]||{},y=(b.done||{})[id]||{},m={...x};for(const k in y){if(!(k in m)||Math.abs(y[k])>Math.abs(m[k]))m[k]=y[k]}o.done[id]=m;
+      for(const f of ['pos','bm']){const p=(a[f]||{})[id],q=(b[f]||{})[id];const w=!p?q:!q?p:((q.t||0)>(p.t||0)?q:p);if(w)o[f][id]=w}}
+    return o},
+  apply(d){for(const id in TR){LS.set('done:'+id,d.done[id]||{});if(d.pos[id])LS.set('pos:'+id,d.pos[id]);if(d.bm[id])LS.set('bm:'+id,d.bm[id])}},
+  async run(){
+    const c=this.cfg();if(!c||!c.refresh||this.busy)return;this.busy=true;
+    try{const tk=await this.token(),H={'apikey':c.key,'Authorization':'Bearer '+tk,'Content-Type':'application/json'};const cc=this.cfg();
+      const r=await fetch(`${cc.url}/rest/v1/progress?select=data&user_id=eq.${cc.uid}`,{headers:H});if(!r.ok)throw new Error('read '+r.status);
+      const rows=await r.json();const m=this.merge(this.local(),rows[0]&&rows[0].data);this.apply(m);
+      const w=await fetch(`${cc.url}/rest/v1/progress?on_conflict=user_id`,{method:'POST',headers:{...H,'Prefer':'resolution=merge-duplicates,return=minimal'},body:JSON.stringify({user_id:cc.uid,data:m,updated_at:new Date().toISOString()})});
+      if(!w.ok)throw new Error('write '+w.status);
+      this.last=Date.now();LS.set('synclast',this.last);this.st=null;
+      if($('#home').classList.contains('on'))showHome();if($('#sub').classList.contains('on')&&curGroup)showSub(curGroup);
+    }catch(e){this.st=String(e.message||e)}finally{this.busy=false;updSyncBtn();if($('#acct').classList.contains('on'))acct()}
+  }};
+function updSyncBtn(){const c=SY.cfg();$('#syncBtn').classList.toggle('on',!!(c&&c.refresh&&!SY.st))}
+function acct(){
+  const c=SY.cfg()||{},b=$('#acBody');
+  if(c.refresh){b.innerHTML=`<div class="info">מחובר כ־<b dir="ltr">${esc(c.email||'')}</b><br>${SY.last?'סונכרן לאחרונה: '+new Date(SY.last).toLocaleString('he-IL',{hour:'2-digit',minute:'2-digit',day:'numeric',month:'numeric'}):'עדיין לא סונכרן'}</div><p class="err">${SY.st?'שגיאת סנכרון: '+esc(SY.st):''}</p><button class="btn pri" id="acSync">סנכרן עכשיו</button><button class="btn" id="acOut">התנתק</button>`;
+    $('#acSync').onclick=()=>{toast('מסנכרן…');SY.run()};$('#acOut').onclick=()=>{LS.set('sync',{url:c.url,key:c.key});updSyncBtn();acct()};return}
+  const need=!c.url||!c.key;
+  b.innerHTML=`<div class="info">התחבר עם אותו חשבון באייפון ובאייפד, וההתקדמות, הסימניות והמקום שבו עצרת יסונכרנו ביניהם.</div>
+  <details class="adv"${need?' open':''}><summary>פרטי השרת (Supabase)</summary>
+  <label class="fld"><span>Project URL</span><input id="acUrl" type="url" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="https://xxxx.supabase.co" value="${esc(c.url||'')}"></label>
+  <label class="fld"><span>Publishable key</span><input id="acKey" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="sb_publishable_..." value="${esc(c.key||'')}"></label></details>
+  <label class="fld"><span>אימייל</span><input id="acEm" type="email" autocomplete="username" autocapitalize="off" value="${esc(c.email||'')}"></label>
+  <label class="fld"><span>סיסמה</span><input id="acPw" type="password" autocomplete="current-password"></label>
+  <p class="err" id="acErr"></p>
+  <button class="btn pri" id="acIn">התחבר</button><button class="btn" id="acUp">יצירת חשבון חדש</button>`;
+  const go=async kind=>{const url=$('#acUrl').value.trim().replace(/\/+$/,''),key=$('#acKey').value.trim(),em=$('#acEm').value.trim(),pw=$('#acPw').value;
+    if(!/^https:\/\/.+/.test(url)||!key){$('#acErr').textContent='חסרים פרטי השרת';return}if(!em||pw.length<6){$('#acErr').textContent='אימייל וסיסמה (לפחות 6 תווים)';return}
+    LS.set('sync',{url,key,email:em});$('#acErr').textContent='…';
+    try{const j=kind==='up'?await SY.auth('signup',{email:em,password:pw}):await SY.auth('token?grant_type=password',{email:em,password:pw});
+      if(!SY.keep(j)){$('#acErr').textContent='החשבון נוצר. אשר את האימייל ואז התחבר.';return}
+      toast('מחובר');updSyncBtn();await SY.run();acct();}catch(e){$('#acErr').textContent=String(e.message||e)}};
+  $('#acIn').onclick=()=>go('in');$('#acUp').onclick=()=>go('up');
+}
+$('#syncBtn').onclick=()=>{acct();show('acct')};
+$('#acBack').onclick=showHome;
+document.addEventListener('visibilitychange',()=>{if(SY.cfg()&&SY.cfg().refresh){if(document.hidden){clearTimeout(SY.t);SY.run()}else SY.run()}});
+
+/* ---------- start ---------- */
+setUI();
+try{$('#hdate').textContent=new Date().toLocaleDateString('he-IL-u-ca-hebrew',{weekday:'long',day:'numeric',month:'long',year:'numeric'})}catch(e){}
+updSyncBtn();showHome();SY.run();
+}
+</script>
+</body>
+</html>
