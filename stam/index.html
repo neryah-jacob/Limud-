@@ -82,9 +82,6 @@ dialog summary{margin-top:12px;min-height:32px;cursor:pointer}#aerr{color:#a1181
 <form id="in">אותו חשבון כמו באתר הלימוד היומי.
 <label>אימייל<input id="em" type="email" autocomplete="username" autocapitalize="off" required></label>
 <label>סיסמה<input id="pw" type="password" autocomplete="current-password" required></label>
-<details id="srv"><summary>פרטי השרת (Supabase)</summary>
-<label>Project URL<input id="url" type="url" autocapitalize="off" spellcheck="false" placeholder="https://xxxx.supabase.co"></label>
-<label>Publishable key<input id="key" autocapitalize="off" spellcheck="false" placeholder="sb_publishable_..."></label></details>
 <button class="main">התחבר</button></form>
 <div id="out">מחובר: <bdi id="who"></bdi><button id="now" class="main">סנכרן עכשיו</button><button id="bye">התנתק (גם מאתר הלימוד בדפדפן זה)</button></div>
 <p id="aerr" role="alert"></p><button id="close">סגור</button></dialog>
@@ -150,7 +147,9 @@ const hang=()=>{const x=document.createElement('canvas').getContext('2d');x.font
 hang();document.fonts?.load('500 23px "Frank Ruhl Libre"','ה').then(hang,()=>{});
 build();
 // Sync through Supabase. The session is the one the daily-study site keeps ('tl:sync'), so both sites share one sign-in.
-const SK='tl:sync',cfg=()=>{try{return JSON.parse(localStorage.getItem(SK))||{}}catch(e){return {}}},setCfg=c=>{try{localStorage.setItem(SK,JSON.stringify(c))}catch(e){}};
+// The publishable key is meant to be public; row level security protects the data.
+const SERVER={url:'https://wftmtsggfkybakruncxb.supabase.co',key:'sb_publishable_FpZRMVYSHd6H3KRj-9XZ9g_MSYj427R'};
+const SK='tl:sync',cfg=()=>{let c={};try{c=JSON.parse(localStorage.getItem(SK))||{}}catch(e){}return c.refresh?c:{...c,...SERVER}},setCfg=c=>{try{localStorage.setItem(SK,JSON.stringify(c))}catch(e){}};
 let busy=false,timer=0,dirty=false,err='';
 const say=()=>{$('sync').textContent=!cfg().refresh?'התחברות לסנכרון':err?'לא מסונכרן':'מסונכרן'};
 function push(){dirty=true;clearTimeout(timer);timer=setTimeout(run,1500)}
@@ -177,13 +176,12 @@ async function run(){
   busy=false;say();if(ok&&dirty)push();return ok}
 function acct(){
   const c=cfg(),inn=!!c.refresh;$('in').hidden=inn;$('out').hidden=!inn;$('who').textContent=c.email||'';$('aerr').textContent=inn?err:'';
-  $('url').value=c.url||'';$('key').value=c.key||'';$('em').value=c.email||'';$('srv').open=!c.url||!c.key}
+  $('em').value=c.email||''}
 $('sync').onclick=()=>{acct();$('acct').showModal()};
 $('close').onclick=()=>$('acct').close();
 $('in').onsubmit=async e=>{e.preventDefault();
-  const url=$('url').value.trim().replace(/\/+$/,''),key=$('key').value.trim(),email=$('em').value.trim(),password=$('pw').value;
-  if(!/^https:\/\/.+/.test(url)||!key){$('srv').open=true;$('aerr').textContent='חסרים פרטי השרת';return}
-  setCfg({url,key,email});$('aerr').textContent='מתחבר';
+  const email=$('em').value.trim(),password=$('pw').value;
+  setCfg({...SERVER,email});$('aerr').textContent='מתחבר';
   try{await auth('token?grant_type=password',{email,password});$('pw').value='';await run();acct();if(!err)$('acct').close()}
   catch(x){$('aerr').textContent=String(x.message||x)}say()};
 $('now').onclick=async()=>{await run();acct()};

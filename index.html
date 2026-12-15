@@ -598,8 +598,10 @@ $('#aSel').onclick=()=>{M.sel=!M.sel;setUI()};
 $('#aBm').onclick=()=>{const bm=bmOf(R.id);if(!bm)return;$('#menu').classList.remove('on');openUnit(bm,bm)};
 
 /* ---------- sync (Supabase) ---------- */
+// The publishable key is meant to be public; row level security protects the data.
+const SERVER={url:'https://wftmtsggfkybakruncxb.supabase.co',key:'sb_publishable_FpZRMVYSHd6H3KRj-9XZ9g_MSYj427R'};
 const SY={st:null,busy:false,last:LS.get('synclast',null),
-  cfg(){return LS.get('sync',null)},
+  cfg(){const c=LS.get('sync',null)||{};return c.refresh?c:{...c,...SERVER}},
   dirty(){if(!this.cfg()||!this.cfg().refresh)return;clearTimeout(this.t);this.t=setTimeout(()=>this.run(),4000)},
   async auth(path,body){const c=this.cfg();const r=await fetch(c.url+'/auth/v1/'+path,{method:'POST',headers:{'apikey':c.key,'Content-Type':'application/json'},body:JSON.stringify(body)});const j=await r.json().catch(()=>({}));if(!r.ok)throw new Error(j.msg||j.error_description||j.message||('HTTP '+r.status));return j},
   keep(j){const c=this.cfg();if(!j.access_token)return false;Object.assign(c,{access:j.access_token,refresh:j.refresh_token,exp:Date.now()+(j.expires_in||3600)*1000,uid:j.user&&j.user.id||c.uid,email:j.user&&j.user.email||c.email});LS.set('sync',c);return true},
@@ -623,21 +625,18 @@ const SY={st:null,busy:false,last:LS.get('synclast',null),
   }};
 function updSyncBtn(){const c=SY.cfg();$('#syncBtn').classList.toggle('on',!!(c&&c.refresh&&!SY.st))}
 function acct(){
-  const c=SY.cfg()||{},b=$('#acBody');
+  const c=SY.cfg(),b=$('#acBody');
   if(c.refresh){b.innerHTML=`<div class="info">מחובר כ־<b dir="ltr">${esc(c.email||'')}</b><br>${SY.last?'סונכרן לאחרונה: '+new Date(SY.last).toLocaleString('he-IL',{hour:'2-digit',minute:'2-digit',day:'numeric',month:'numeric'}):'עדיין לא סונכרן'}</div><p class="err">${SY.st?'שגיאת סנכרון: '+esc(SY.st):''}</p><button class="btn pri" id="acSync">סנכרן עכשיו</button><button class="btn" id="acOut">התנתק</button>`;
     $('#acSync').onclick=()=>{toast('מסנכרן…');SY.run()};$('#acOut').onclick=()=>{LS.set('sync',{url:c.url,key:c.key});updSyncBtn();acct()};return}
-  const need=!c.url||!c.key;
+  
   b.innerHTML=`<div class="info">התחבר עם אותו חשבון באייפון ובאייפד, וההתקדמות, הסימניות והמקום שבו עצרת יסונכרנו ביניהם.</div>
-  <details class="adv"${need?' open':''}><summary>פרטי השרת (Supabase)</summary>
-  <label class="fld"><span>Project URL</span><input id="acUrl" type="url" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="https://xxxx.supabase.co" value="${esc(c.url||'')}"></label>
-  <label class="fld"><span>Publishable key</span><input id="acKey" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="sb_publishable_..." value="${esc(c.key||'')}"></label></details>
   <label class="fld"><span>אימייל</span><input id="acEm" type="email" autocomplete="username" autocapitalize="off" value="${esc(c.email||'')}"></label>
   <label class="fld"><span>סיסמה</span><input id="acPw" type="password" autocomplete="current-password"></label>
   <p class="err" id="acErr"></p>
   <button class="btn pri" id="acIn">התחבר</button><button class="btn" id="acUp">יצירת חשבון חדש</button>`;
-  const go=async kind=>{const url=$('#acUrl').value.trim().replace(/\/+$/,''),key=$('#acKey').value.trim(),em=$('#acEm').value.trim(),pw=$('#acPw').value;
-    if(!/^https:\/\/.+/.test(url)||!key){$('#acErr').textContent='חסרים פרטי השרת';return}if(!em||pw.length<6){$('#acErr').textContent='אימייל וסיסמה (לפחות 6 תווים)';return}
-    LS.set('sync',{url,key,email:em});$('#acErr').textContent='…';
+  const go=async kind=>{const em=$('#acEm').value.trim(),pw=$('#acPw').value;
+    if(!em||pw.length<6){$('#acErr').textContent='אימייל וסיסמה (לפחות 6 תווים)';return}
+    LS.set('sync',{...SERVER,email:em});$('#acErr').textContent='…';
     try{const j=kind==='up'?await SY.auth('signup',{email:em,password:pw}):await SY.auth('token?grant_type=password',{email:em,password:pw});
       if(!SY.keep(j)){$('#acErr').textContent='החשבון נוצר. אשר את האימייל ואז התחבר.';return}
       toast('מחובר');updSyncBtn();await SY.run();acct();}catch(e){$('#acErr').textContent=String(e.message||e)}};
